@@ -10,7 +10,7 @@ import pytest
 import xarray as xr
 from click.testing import CliRunner
 from firecube.cli.main import cli
-from firecube.ingestor.api import discover_ingestors
+from firecube.plugin_sdk import discover_ingestors
 
 from firecube_girafe import GirafeIngestor
 
@@ -340,7 +340,7 @@ def ingest(input_dir: Path, target_file: Path, layout: str) -> None:
         "--product-name",
         "girafe",
         "--input-data",
-        str(input_dir),
+        f"file:///{input_dir}",
         "--target",
         f"file:///{target_file}",
         "--write-mode",
@@ -377,7 +377,7 @@ def delete_span(target_file: Path) -> None:
     cmd = [
         "chunks",
         "delete-span",
-        "--product-name",
+        "-t",
         f"file:///{target_file}",
         "--run-id",
         _get_run_id(target_file),
@@ -390,7 +390,7 @@ def _get_run_id(target_file: Path) -> str:
     cmd = [
         "chunks",
         "list",
-        "--product-name",
+        "-t",
         f"file:///{target_file}",
         "--include-span",
         "-f",

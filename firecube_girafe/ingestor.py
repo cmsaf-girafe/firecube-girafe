@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any, ClassVar
 
 import xarray as xr
-from firecube.ingestor.api import (
+from firecube.plugin_sdk import (
     GenericZarrIngestor,
     PluginConfig,
     PluginContext,
@@ -33,9 +33,9 @@ class GirafeIngestor(GenericZarrIngestor):
         "instrument",
     )
     layouts: ClassVar[dict] = {
-        "maps": {"chunk_shape": {"time": 1, "lat": 180, "lon": 360}},
-        "timeseries": {"chunk_shape": {"time": 300, "lat": 15, "lon": 15}},
-    }
+        "maps": {"chunk_shape": {"time": 1, "lat": 90, "lon": 180}},
+        "timeseries": {"chunk_shape": {"time": 75, "lat": 15, "lon": 15}},
+    }  # chunks of approx 1MB
 
     def get_zarr_config(self, ctx):
         """Get zarr config.
