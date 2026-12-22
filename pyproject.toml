@@ -34,3 +34,6 @@ lint = [
     "ruff",
     "mypy",
 ]
+
+[tool.uv.pip]
+exclude-newer = "1 week"
