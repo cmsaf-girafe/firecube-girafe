@@ -1,6 +1,6 @@
 [project]
 name = "firecube-girafe"
-version = "0.1.0"
+version = "0.2.0"
 description = "Firecube ingestor plugin for GIRAFE"
 readme = "README.md"
 requires-python = ">=3.12"
